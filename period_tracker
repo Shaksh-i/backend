@@ -1,0 +1,36 @@
+{tableremindersremindersCREATE TABLE reminders (
+	id INTEGER NOT NULL, 
+	cycle_id INTEGER NOT NULL, 
+	title VARCHAR(200) NOT NULL, 
+	scheduled_for DATETIME NOT NULL, 
+	notes TEXT, 
+	created_at DATETIME, 
+	PRIMARY KEY (id), 
+	FOREIGN KEY(cycle_id) REFERENCES cycles (id)
+)�u
+�=tablesymptomssymptomsCREATE TABLE symptoms (
+	id INTEGER NOT NULL, 
+	cycle_id INTEGER NOT NULL, 
+	name VARCHAR(200) NOT NULL, 
+	severity INTEGER, 
+	created_at DATETIME, 
+	PRIMARY KEY (id), 
+	FOREIGN KEY(cycle_id) REFERENCES cycles (id)
+)�u	�Etablecyclescycles
+CREATE TABLE cycles (
+	id INTEGER NOT NULL, 
+	user_id INTEGER NOT NULL, 
+	start_date DATE NOT NULL, 
+	end_date DATE, 
+	notes TEXT, 
+	created_at DATETIME, 
+	PRIMARY KEY (id), 
+	FOREIGN KEY(user_id) REFERENCES users (id)
+)�F�ktableusersusersCREATE TABLE users (
+	id INTEGER NOT NULL, 
+	username VARCHAR(120) NOT NULL, 
+	password VARCHAR(256) NOT NULL, 
+	created_at DATETIME, 
+	PRIMARY KEY (id), 
+	UNIQUE (username)
+))=
